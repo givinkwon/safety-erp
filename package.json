@@ -1,0 +1,15 @@
+{
+  "name": "safety-erp",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "./scripts/dev.sh",
+    "dev:web": "npm run dev --workspace web",
+    "build:web": "npm run build --workspace web",
+    "lint:web": "npm run lint --workspace web",
+    "dev:api": ". .venv/bin/activate && PYTHONPATH=apps/api uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "audit:client": "python3 scripts/audit_client_routes.py"
+  }
+}
